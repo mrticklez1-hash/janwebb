@@ -1,0 +1,85 @@
+# Pages CMS configuration: this builds Jan's admin page.
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+  extensions: [png, jpg, jpeg, webp, gif, svg]
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/projects
+    filename: "{primary}.md"
+    view:
+      primary: title
+      sort: order
+      order: asc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: category
+        label: Category (used for the filter buttons)
+        type: select
+        options:
+          values: [Branding, Packaging, Print, Email, Digital]
+      - name: year
+        label: Year
+        type: number
+      - name: client
+        label: Client or employer (optional)
+        type: string
+      - name: summary
+        label: Short description (shown next to the featured image)
+        type: text
+      - name: cover
+        label: Cover image (square, 1:1)
+        type: image
+      - name: gallery
+        label: More images (square, 1:1)
+        type: image
+        list: true
+      - name: order
+        label: Position on the home page (1 = first)
+        type: number
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+      - name: body
+        label: Write-up (optional)
+        type: rich-text
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: role
+        label: Job title
+        type: string
+      - name: tagline
+        label: Line under the name on the home page
+        type: text
+      - name: about
+        label: About text
+        type: text
+      - name: aboutImage
+        label: About photo (optional, square)
+        type: image
+      - name: email
+        label: Email
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: accent
+        label: Accent colour (hex, e.g. #c23b5a)
+        type: string

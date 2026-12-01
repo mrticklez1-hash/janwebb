@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}, {{ site.role | lower }}</title>
+<meta name="description" content="{{ site.tagline }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v={{ build }}">
+<style>:root{--accent:{{ site.accent or '#c23b5a' }}}</style>
+</head>
+<body>
+<span class="circle" aria-hidden="true"></span>
+<header class="top">
+  <a class="brand" href="/"><i aria-hidden="true">&gt;&gt;</i>{{ site.name }}</a>
+  <nav aria-label="Main">
+    <a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Work</a>
+    <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    <a href="/about/#contact">Contact</a>
+  </nav>
+</header>
+<main>
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <span>{{ site.name }} | {{ site.role }}</span>
+  <span>&copy; {{ "" | year }}</span>
+</footer>
+</body>
+</html>

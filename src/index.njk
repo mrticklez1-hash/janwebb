@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+{% set first = collections.projects | first %}
+<section class="intro">
+  <h1>{{ site.tagline }}</h1>
+</section>
+{% if collections.categories.length > 1 %}
+<div class="filters" role="group" aria-label="Filter projects">
+  <button class="chip on" type="button" data-filter="All">All</button>
+  {% for c in collections.categories %}<button class="chip" type="button" data-filter="{{ c }}">{{ c }}</button>{% endfor %}
+</div>
+{% endif %}
+{% if first %}
+<section class="feature" id="feature" aria-live="polite">
+  <img id="f-img" class="sq-img" src="{{ first.data.cover }}" alt="{{ first.data.title }}">
+  <div class="f-text">
+    <p class="lab" id="f-meta">{{ first.data.category }}{% if first.data.year %} &middot; {{ first.data.year }}{% endif %}</p>
+    <h2 id="f-title">{{ first.data.title }}</h2>
+    <p id="f-desc">{{ first.data.summary }}</p>
+    <a class="btn" id="f-link" href="{{ first.url }}">View project</a>
+  </div>
+</section>
+{% endif %}
+<section class="grid" id="grid">
+  {% for p in collections.projects %}
+  <a class="tile" href="{{ p.url }}" data-cat="{{ p.data.category }}" data-title="{{ p.data.title }}" data-desc="{{ p.data.summary }}" data-meta="{{ p.data.category }}{% if p.data.year %} · {{ p.data.year }}{% endif %}" data-img="{{ p.data.cover }}">
+    <img class="sq-img" src="{{ p.data.cover }}" alt="{{ p.data.title }}" loading="lazy">
+    <span>{{ p.data.title }}</span>
+  </a>
+  {% endfor %}
+</section>
+<script src="/assets/js/home.js?v={{ build }}" defer></script>

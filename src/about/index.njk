@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: About
+permalink: /about/
+---
+<section class="about">
+  <div>
+    <h1>About</h1>
+    <p class="lead">{{ site.about }}</p>
+    <h2 id="contact">Contact</h2>
+    <p class="contact">
+      {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a><br>{% endif %}
+      {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a><br>{% endif %}
+      {% if site.location %}{{ site.location }}{% endif %}
+    </p>
+    {% if not site.email %}<p class="note">Contact details to be added in the admin page.</p>{% endif %}
+  </div>
+  {% if site.aboutImage %}<img class="sq-img" src="{{ site.aboutImage }}" alt="{{ site.name }}">{% endif %}
+</section>
