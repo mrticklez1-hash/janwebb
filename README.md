@@ -11,9 +11,9 @@ Static site built with Eleventy, hosted on Cloudflare Pages, edited through Page
 "Position on the home page" sets the order (1 = first). Tick "Hide from the site" to keep a draft.
 "Site settings" edits her name, intro, about text, email, LinkedIn and accent colour.
 
-## Cloudflare Pages build settings
+## Cloudflare build settings (Workers static assets)
 - Build command: `npm run build`
-- Build output directory: `_site`
+- Deploy command: `npx wrangler deploy` (reads `wrangler.jsonc`, which serves `_site`)
 
 ## Working locally
 ```
