@@ -30,4 +30,10 @@ layout: base.njk
   </a>
   {% endfor %}
 </section>
+{% if site.email or site.linkedin %}
+<section class="getintouch" id="contact">
+  <h2>Get in touch</h2>
+  <p>{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}{% if site.email and site.linkedin %} &nbsp;&middot;&nbsp; {% endif %}{% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}</p>
+</section>
+{% endif %}
 <script src="/assets/js/home.js?v={{ build }}" defer></script>
