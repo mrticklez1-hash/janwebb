@@ -14,12 +14,18 @@ export default function (eleventyConfig) {
       })
   );
 
+  // Filter buttons: every tag in use except "Design" (it is on nearly everything).
   eleventyConfig.addCollection("categories", (api) => {
     const seen = new Set();
     api.getFilteredByGlob("src/projects/*.md").forEach((p) => {
-      if (!p.data.draft && p.data.category) seen.add(p.data.category);
+      if (p.data.draft) return;
+      (p.data.tags || []).forEach((t) => { if (t !== "Design") seen.add(t); });
     });
-    return [...seen];
+    const pref = ["Print", "Artwork", "Branding", "Packaging", "Digital", "Email"];
+    return [...seen].sort((x, y) => {
+      const ix = pref.indexOf(x), iy = pref.indexOf(y);
+      return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || x.localeCompare(y);
+    });
   });
 
   eleventyConfig.addFilter("year", () => new Date().getFullYear());

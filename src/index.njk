@@ -15,7 +15,7 @@ layout: base.njk
 <section class="feature" id="feature" aria-live="polite">
   <img id="f-img" class="sq-img" src="{{ first.data.cover }}" alt="{{ first.data.title }}">
   <div class="f-text">
-    <p class="lab" id="f-meta">{{ first.data.category }}{% if first.data.year %} &middot; {{ first.data.year }}{% endif %}</p>
+    <p class="lab" id="f-meta">{{ first.data.client }}</p>
     <h2 id="f-title">{{ first.data.title }}</h2>
     <p id="f-desc">{{ first.data.summary }}</p>
     <a class="btn" id="f-link" href="{{ first.url }}">View project</a>
@@ -24,7 +24,7 @@ layout: base.njk
 {% endif %}
 <section class="grid" id="grid">
   {% for p in collections.projects %}
-  <a class="tile" href="{{ p.url }}" data-cat="{{ p.data.category }}" data-title="{{ p.data.title }}" data-desc="{{ p.data.summary }}" data-meta="{{ p.data.category }}{% if p.data.year %} · {{ p.data.year }}{% endif %}" data-img="{{ p.data.cover }}">
+  <a class="tile" href="{{ p.url }}" data-tags="{{ p.data.tags | join(',') }}" data-title="{{ p.data.title }}" data-desc="{{ p.data.summary }}" data-meta="{{ p.data.client }}" data-img="{{ p.data.cover }}">
     <img class="sq-img" src="{{ p.data.cover }}" alt="{{ p.data.title }}" loading="lazy">
     <span>{{ p.data.title }}</span>
   </a>

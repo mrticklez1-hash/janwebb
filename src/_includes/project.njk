@@ -5,7 +5,7 @@ layout: base.njk
 {% set next = collections.projects | getNextCollectionItem %}
 <article class="project">
   <a class="back" href="/">&larr; All work</a>
-  <p class="lab">{{ category }}{% if year %} &middot; {{ year }}{% endif %}{% if client %} &middot; {{ client }}{% endif %}</p>
+  <p class="lab">{{ client }}{% if tags %} &middot; {{ tags | join(' &middot; ') | safe }}{% endif %}</p>
   <h1>{{ title }}</h1>
   {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
   {% if cover %}<img class="sq-img" src="{{ cover }}" alt="{{ title }}">{% endif %}
