@@ -23,7 +23,12 @@
     c.addEventListener('click', function () {
       var f = c.dataset.filter;
       chips.forEach(function (x) { x.classList.toggle('on', x === c); });
-      tiles.forEach(function (t) { t.hidden = !(f === 'All' || (',' + t.dataset.tags + ',').indexOf(',' + f + ',') > -1); });
+      tiles.forEach(function (t) {
+        t.hidden = !(f === 'All' || (',' + t.dataset.tags + ',').indexOf(',' + f + ',') > -1);
+      });
+      // Feature the first piece in the chosen group
+      var first = tiles.filter(function (t) { return !t.hidden; })[0];
+      if (first) feature(first);
     });
   });
   if (tiles[0]) tiles[0].classList.add('sel');
